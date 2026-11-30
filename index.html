@@ -90,6 +90,50 @@
   .screen button.sub { background: transparent; color: #fff; }
   .screen button.sub:hover, .screen button.sub:focus-visible { background: #fff; color: var(--ink); }
 
+  /* 시작 화면: 벚꽃 날리는 입학식 */
+  #title {
+    justify-content: space-between; gap: 0; overflow: hidden; color: var(--ink);
+    padding: 28px 20px calc(18px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(ellipse 80% 22% at 15% 78%, #a9dc8f 98%, transparent),
+      radial-gradient(ellipse 90% 26% at 90% 82%, #8fd07c 98%, transparent),
+      linear-gradient(#9fd8fb, #e4f4ff 45%, #ffe3ec 74%, #bfe5a5 74%);
+  }
+  #title > * { position: relative; }
+  .logo { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .ribbon {
+    background: var(--paper); color: var(--blue); font-size: 13px; font-weight: 700;
+    padding: 5px 16px; border-radius: 20px; box-shadow: 0 3px 0 rgba(0,70,120,.15);
+  }
+  #title h1 { font-size: clamp(40px, 13vw, 58px); line-height: 1.12; transform: rotate(-4deg); }
+  #title h1 span {
+    display: block; color: var(--blue); -webkit-text-stroke: 9px #fff; paint-order: stroke fill;
+    filter: drop-shadow(0 5px 0 rgba(0,70,120,.22));
+  }
+  #title h1 span + span { color: #ff6f9c; }
+  #title .logo p { font-weight: 700; font-size: 15px; color: #5a4a66; }
+  #title .hero { flex: 1; min-height: 0; width: 100%; object-fit: contain; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 50% { translate: 0 -10px; } }
+  .menu { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  #title .hello {
+    background: rgba(255,255,255,.94); border: 3px solid #ff9dbb; border-radius: 16px;
+    padding: 8px 18px; font-weight: 700;
+  }
+  #title button {
+    width: 100%; max-width: 300px; font-size: 20px; border-color: #fff; border-radius: 40px; color: #fff;
+    background: linear-gradient(#ff8fb3, #f45a8d); box-shadow: 0 6px 0 #c93d6c;
+  }
+  #title button:hover, #title button:focus-visible { background: linear-gradient(#1b9be0, var(--blue)); box-shadow: 0 6px 0 #00598a; }
+  #title button:active { translate: 0 4px; }
+  #title small { font-size: 11px; color: #2f4a2a; }
+  #petals { position: absolute !important; inset: 0; pointer-events: none; }
+  #petals i {
+    position: absolute; top: -20px; left: var(--x); width: 12px; height: 14px; background: #ffb7cd;
+    border-radius: 100% 0 100% 40%; animation: fall var(--t) linear var(--d) infinite both;
+  }
+  @keyframes fall { to { top: 105%; translate: -50px 0; rotate: 420deg; } }
+  @media (prefers-reduced-motion: reduce) { #petals, #title .hero { animation: none; } #petals { display: none; } }
+
   /* 학과 탐방 */
   #explore {
     position: absolute; inset: 0; z-index: 4; background: #eef6fb;
@@ -124,6 +168,9 @@
   #exBody > * { flex-shrink: 0; }
   .card a { color: var(--blue); font-weight: 700; }
   .note { font-size: 12px; color: #5b6670; }
+  #exFoot { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--paper); }
+  #explore #enroll { width: 100%; font-size: 17px; padding: 14px; background: var(--blue); color: #fff; }
+  #explore #enroll:hover, #explore #enroll:focus-visible { background: var(--yellow); color: var(--ink); }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -144,11 +191,22 @@
   <div id="choices"></div>
 
   <section id="title" class="screen">
-    <h1>동그래랑<br>한 학기</h1>
-    <p>제1화 · 문은 옆으로</p>
-    <button id="start">입학하기</button>
-    <button id="tour" class="sub">학과 동그래 고르기</button>
-    <small>화면 터치, 스페이스, 엔터로 진행</small>
+    <div id="petals" aria-hidden="true">
+      <i style="--x:8%;--d:0s;--t:7s"></i><i style="--x:22%;--d:2.5s;--t:9s"></i><i style="--x:37%;--d:5s;--t:8s"></i>
+      <i style="--x:51%;--d:1.2s;--t:10s"></i><i style="--x:64%;--d:3.8s;--t:7.5s"></i><i style="--x:76%;--d:.6s;--t:8.5s"></i>
+      <i style="--x:88%;--d:4.4s;--t:9.5s"></i><i style="--x:95%;--d:2s;--t:7s"></i>
+    </div>
+    <div class="logo">
+      <span class="ribbon">동양미래대학교 캠퍼스 라이프</span>
+      <h1><span>동그래랑</span><span>한 학기</span></h1>
+      <p>♥ 제1화 · 문은 옆으로 ♥</p>
+    </div>
+    <img class="hero" src="img/char9-1.png" alt="입학식 복장의 동그래" draggable="false">
+    <div class="menu">
+      <p class="hello">"어서 와! 기다리고 있었어!"</p>
+      <button id="tour">▶ 시작하기</button>
+      <small>팬 제작 시제품 · 이야기는 창작입니다</small>
+    </div>
   </section>
   <section id="ending" class="screen hidden">
     <h1 id="endTitle"></h1>
@@ -163,6 +221,7 @@
       <div><button id="exBack">뒤로</button> <button id="exClose">닫기</button></div>
     </header>
     <div id="exBody"></div>
+    <div id="exFoot" class="hidden"><button id="enroll"></button></div>
   </section>
 </main>
 
@@ -170,7 +229,7 @@
 // 장면 데이터: say = [이름, 대사, 연출], choice = 선택지, goto = 이동
 const script = [
   { label: "start", place: "교문 앞", bg: "gate", hide: true },
-  { say: ["나", "입학식 날. 나는 완벽한 새내기가 되기로 했다.\n계획은 하나. 지각하지 않기."] },
+  { say: ["나", "입학식 날. 나는 완벽한 {major} 새내기가 되기로 했다.\n계획은 하나. 지각하지 않기."] },
   { say: ["나", "현재 시각, 입학식 3분 전.\n현재 위치, 모름."] },
   { say: ["???", "비켜비켜비켜! 재밌는 냄새가 난다!"], show: true, face: "wow" },
   { say: ["나", "파랗다. 크다. 그리고 빠르다."], face: "smile" },
@@ -232,7 +291,7 @@ const script = [
 
 const $ = id => document.getElementById(id);
 const MAX_LIKE = 85;
-let index = 0, like = 0, typing = null, fullText = "", busy = false;
+let major = "", index = 0, like = 0, typing = null, fullText = "", busy = false;
 
 // 공식 그림은 표정이 하나라서 크기와 기울기로 반응을 보여준다
 function face(kind) {
@@ -279,7 +338,7 @@ function run() {
   }
   if (s.say) {
     $("name").textContent = s.say[0];
-    type(s.say[1]);
+    type(s.say[1].replace("{major}", major));
   } else if (s.choice) {
     showChoices(s.choice);
   } else if (s.finish) {
@@ -429,6 +488,7 @@ function page(title, previous, ...children) {
   $("exTitle").textContent = title;
   $("exBack").classList.toggle("hidden", !previous);
   $("exBody").replaceChildren(...children);
+  $("exFoot").classList.add("hidden");
   $("exBody").scrollTop = 0;
   $("explore").classList.remove("hidden");
 }
@@ -528,6 +588,13 @@ function showDept(c, name) {
     node("p", "동아리 활동 소개이며 교육과정과는 다를 수 있어요.", "note")));
   parts.push(card("교육과정·진로가 궁금하다면", link(dept.page)));
   page(dept.name, showSelect, ...parts);
+  $("enroll").textContent = dept.name + "로 입학하기!";
+  $("enroll").onclick = () => {
+    major = dept.name;
+    closeExplore();
+    start();
+  };
+  $("exFoot").classList.remove("hidden");
 }
 
 function closeExplore() { $("explore").classList.add("hidden"); }
@@ -537,7 +604,6 @@ $("endTour").onclick = showSelect;
 $("exBack").onclick = () => back && back();
 $("exClose").onclick = closeExplore;
 
-$("start").onclick = start;
 $("again").onclick = start;
 $("box").onclick = advance;
 $("chara").onclick = advance;
