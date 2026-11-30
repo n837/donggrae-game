@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>동그래랑 한 학기</title>
+<meta name="description" content="동그래와 캠퍼스를 둘러보고 학과를 골라 입학하는 이야기 게임">
+<meta property="og:title" content="동그래랑 한 학기">
+<meta property="og:description" content="동그래와 캠퍼스를 둘러보고 학과를 골라 입학하는 이야기 게임">
+<meta property="og:image" content="https://n837.github.io/donggrae-game/img/char9-1.png">
+<meta property="og:url" content="https://n837.github.io/donggrae-game/">
+<link rel="icon" type="image/png" href="img/char2-2.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   :root {
@@ -180,10 +186,49 @@
     #chara { width: 52%; bottom: 31%; }
     #text { font-size: 15px; line-height: 1.55; }
   }
-  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-  #explore .grid button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 66px; padding: 8px 4px; }
-  .grid small { font-size: 11px; font-weight: 400; color: #5b6670; }
+  .hint { font-weight: 700; font-size: 14px; text-align: center; }
+  .map {
+    position: relative; align-self: center; flex-shrink: 0; aspect-ratio: 315 / 605;
+    width: clamp(min(290px, 100%), calc((100dvh - 200px) * .52), 100%);
+    background: #cdeafb; border: 4px solid #fff; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 4px 0 #b9d3e2;
+  }
+  .map svg { display: block; width: 100%; height: 100%; }
+  #explore .pin {
+    position: absolute; translate: -50% -50%; display: flex; flex-direction: column; align-items: center;
+    min-width: 46px; padding: 4px 8px; font-size: 13px; line-height: 1.25; white-space: nowrap;
+    border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 3px 0 rgba(0,0,0,.25);
+  }
+  #explore .pin:active { translate: -50% -42%; }
+  .pin small { font-size: 9px; font-weight: 400; color: #4a545c; }
+  .me {
+    position: absolute; width: 15%; translate: -50% -108%; pointer-events: none;
+    transition: left .7s ease-in-out, top .7s ease-in-out; filter: drop-shadow(0 3px 2px rgba(0,0,0,.3));
+  }
+  .me.walk { animation: step .23s ease-in-out infinite alternate; }
+  @keyframes step { to { rotate: 9deg; margin-top: -5px; } }
   .photo { width: 100%; height: min(240px, 32dvh); object-fit: cover; border-radius: 14px; background: #dde3e8; }
+  #home {
+    position: absolute; top: 52px; left: 12px; z-index: 2; font-size: 12px; padding: 5px 10px;
+    border-width: 2px; border-radius: 20px; opacity: .9;
+  }
+  .screen { overflow-y: auto; justify-content: safe center; }
+  #title { justify-content: space-between; }
+  #ending > * { flex-shrink: 0; }
+  @media (max-height: 500px) {
+    #title { padding: 10px 16px; }
+    #title .ribbon, #title .hello, #title .logo p { display: none; }
+    #title h1 { font-size: 30px; }
+    #title h1 span { display: inline-block; margin: 0 4px; }
+    #title button { font-size: 17px; padding: 9px; }
+    #title .menu { gap: 6px; }
+    #chara { width: auto; height: 46%; bottom: 34%; }
+    #box { min-height: 0; padding: 16px 14px 22px; }
+    #text { font-size: 14px; line-height: 1.5; }
+    #ending { gap: 10px; padding: 14px; }
+    #ending h1 { font-size: 24px; }
+    #ending button { padding: 8px; font-size: 14px; }
+  }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -202,6 +247,7 @@
     <span id="next">▼ 눌러서 계속</span>
   </section>
   <div id="choices"></div>
+  <button id="home">처음으로</button>
 
   <section id="title" class="screen">
     <div id="petals" aria-hidden="true">
@@ -218,7 +264,7 @@
     <div class="menu">
       <p class="hello">"어서 와! 기다리고 있었어!"</p>
       <button id="tour">▶ 시작하기</button>
-      <small>팬 제작 시제품 · 이야기는 창작입니다</small>
+      <small>이야기는 창작 · 정보 출처: 동양미래대학교 홈페이지</small>
     </div>
   </section>
   <section id="ending" class="screen hidden">
@@ -227,7 +273,8 @@
     <button id="nextEp">제2화 보기 ▶</button>
     <button id="endTour" class="sub">학과 다시 고르기</button>
     <button id="again" class="sub">이번 화 다시 하기</button>
-    <small>팬 제작 시제품 · 이야기는 창작입니다</small>
+    <button id="endHome" class="sub">처음 화면으로</button>
+    <small>이야기는 창작 · 정보 출처: 동양미래대학교 홈페이지</small>
   </section>
   <section id="explore" class="hidden">
     <header>
@@ -531,7 +578,8 @@ function showChoices(options) {
   wrap.replaceChildren(...options.map(o => {
     const b = document.createElement("button");
     b.textContent = fill(o.text);
-    b.onclick = () => {
+    b.onclick = e => {
+      if (e && e.detail > 1) return;
       wrap.style.display = "none";
       busy = false;
       addLike(o.like);
@@ -574,10 +622,31 @@ function finish(ep) {
   const [, title, text] = endings[ep].find(e => like >= e[0]);
   $("endTitle").textContent = title;
   $("endText").textContent = text + "\n\n입꼬리 " + like + " / " + MAX[ep] + "\n" +
-    (ep === 1 ? "제2화로 이어집니다" : "제3화에서 계속");
+    (ep === 1 ? "제2화로 이어집니다" : "여기까지야. 함께해 줘서 고마워!");
   $("nextEp").classList.toggle("hidden", ep !== 1);
   $("ending").classList.remove("hidden");
   $(ep === 1 ? "nextEp" : "endTour").focus();
+}
+
+// 이야기를 멈추고 첫 화면으로
+function goHome() {
+  clearInterval(typing);
+  typing = null; busy = true;
+  $("choices").style.display = "none";
+  $("ending").classList.add("hidden");
+  $("title").classList.remove("hidden");
+  $("home").textContent = "처음으로";
+}
+
+// 실수로 나가지 않게 두 번 눌러야 한다
+let armed;
+function askHome() {
+  if ($("home").textContent !== "처음으로") {
+    clearTimeout(armed);
+    return goHome();
+  }
+  $("home").textContent = "한 번 더 누르면 나가요";
+  armed = setTimeout(() => { $("home").textContent = "처음으로"; }, 3000);
 }
 
 // 1화는 처음부터, 2화는 1화에서 쌓은 호감도를 이어받는다
@@ -777,6 +846,7 @@ function link(page) {
 }
 
 function page(title, previous, ...children) {
+  clearTimeout(walking);
   back = previous;
   $("exTitle").textContent = title;
   $("exBack").classList.toggle("hidden", !previous);
@@ -954,22 +1024,105 @@ function foot(text, onclick) {
   $("exFoot").classList.remove("hidden");
 }
 
+// ── 캠퍼스 지도 ────────────────────────────────
+// 건물 배치는 홈페이지 캠퍼스 지도를 따라 단순하게 다시 그렸다.
+// 휴대폰에서 크게 보이도록 90도 돌려 정문이 아래에 온다. 좌표는 원본 지도 기준.
+const turn = ([x, y]) => [450 - y, x - 140];
+const spots = {
+  "1호관":  { tag: "본부", roof: "#ff8a5c", shape: [[590,351],[620,345],[618,327],[672,315],[679,347],[662,351],[652,383],[597,389]] },
+  "도서관": { tag: "홍보대사단실", roof: "#b58cff", shape: [[510,370],[578,355],[588,408],[548,418],[545,404],[517,405]] },
+  "2호관":  { tag: "경영", roof: "#ffc83d", shape: [[600,227],[674,210],[708,288],[692,296],[663,232],[604,246]] },
+  "3호관":  { tag: "컴퓨터·전기", roof: "#4db6ff", shape: [[415,281],[593,239],[601,277],[423,318]] },
+  "4호관":  { tag: "기계·바이오", roof: "#ff6f9c", shape: [[372,296],[405,287],[431,397],[397,402]] },
+  "5호관":  { tag: "실습", roof: "#4fd0b0", shape: [[374,243],[450,240],[450,264],[422,272],[374,272]] },
+  "6호관":  { tag: "휘트니스", roof: "#8f9bff", shape: [[190,250],[359,250],[359,283],[195,283]] },
+  "7호관":  { tag: "생활환경", roof: "#e98bd0", shape: [[161,160],[188,154],[205,220],[190,253],[177,226]] },
+  "8호관":  { tag: "식당·CU", roof: "#ff6b5c", shape: [[335,380],[368,380],[368,412],[335,412]] },
+};
+const GATE = [695, 340];
+let standing = null, walking;
+
+function center(shape) {
+  return [0, 1].map(i => shape.reduce((sum, p) => sum + p[i], 0) / shape.length);
+}
+
+function mapArt() {
+  const points = (list, dx = 0, dy = 0) => list.map(turn).map(([x, y]) => (x + dx) + "," + (y + dy)).join(" ");
+  const poly = (list, fill, extra = "", dx = 0, dy = 0) =>
+    '<polygon points="' + points(list, dx, dy) + '" fill="' + fill + '" ' + extra + "/>";
+  const text = (p, label, size = 11) => {
+    const [x, y] = turn(p);
+    return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="700" text-anchor="middle" ' +
+      'fill="#35502c" stroke="#fff" stroke-width="3" paint-order="stroke">' + label + "</text>";
+  };
+  const road = list => '<polyline points="' + points(list) + '" fill="none" stroke="#f3e3b8" stroke-width="13" ' +
+    'stroke-linecap="round" stroke-linejoin="round"/>';
+  const tree = p => {
+    const [x, y] = turn(p);
+    return '<circle cx="' + (x + 2) + '" cy="' + (y + 3) + '" r="7" fill="#00000022"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="7" fill="#4fa64a"/><circle cx="' + (x - 2) + '" cy="' + (y - 2) + '" r="3" fill="#7fce6f"/>';
+  };
+  return '<svg viewBox="0 0 315 605" aria-hidden="true">' +
+    poly([[148,138],[243,138],[243,236],[470,236],[640,184],[672,198],[738,320],[726,346],[662,408],[555,438],[385,422],[212,414],[146,350],[183,283],[144,185]],
+      "#a9dc86", 'stroke="#6fae57" stroke-width="4" stroke-linejoin="round"') +
+    road([[730,345],[690,325],[640,295],[600,335],[520,340],[450,350],[430,300],[395,278],[366,238]]) +
+    road([[366,278],[362,395],[305,418]]) + road([[395,278],[300,296],[215,296],[200,250]]) + road([[600,335],[600,425]]) +
+    // 운동장, 농구장, 잔디광장
+    poly([[222,303],[354,303],[354,384],[222,384]], "#e8c58a", 'stroke="#fff" stroke-width="3"') +
+    '<circle cx="' + turn([288,343])[0] + '" cy="' + turn([288,343])[1] + '" r="16" fill="none" stroke="#fff" stroke-width="2"/>' +
+    poly([[182,303],[214,303],[214,354],[182,354]], "#e59a72", 'stroke="#fff" stroke-width="2"') +
+    poly([[505,330],[590,305],[600,340],[515,360]], "#7cc95f", 'stroke="#d9f2b8" stroke-width="4" stroke-linejoin="round"') +
+    [[160,300],[162,330],[225,170],[228,215],[210,395],[255,400],[470,260],[500,380],[610,300],[630,262],[655,300],[690,300],[640,395],[470,390],[480,408],[560,225],[520,232]].map(tree).join("") +
+    // 건물: 그림자, 벽, 지붕 순서
+    Object.values(spots).map(s => poly(s.shape, "#00000033", "", 5, 8) + poly(s.shape, "#f4ead8", "", 0, 4) +
+      poly(s.shape, s.roof, 'stroke="#fff" stroke-width="2.5" stroke-linejoin="round"', 0, -3)).join("") +
+    text([288,343], "운동장") + text([198,330], "농구", 9) + text([552,338], "잔디광장", 9) +
+    text([718,350], "정문") + text([600,432], "남문", 9) + text([300,432], "서문", 9) + text([366,226], "후문", 9) +
+    "</svg>";
+}
+
+function campusMap() {
+  const place = (node, p) => {
+    const [x, y] = turn(p);
+    node.style.left = (x / 315 * 100) + "%";
+    node.style.top = (y / 605 * 100) + "%";
+  };
+  const map = node("div", "", "map");
+  const art = node("div", "", "art");
+  art.innerHTML = mapArt();
+  const me = node("img", "", "me");
+  me.src = IMG + "char2-2.png";
+  me.alt = "동그래의 위치";
+  place(me, standing ? center(spots[standing].shape) : GATE);
+  const pins = buildings.map(b => {
+    const spot = spots[b.name];
+    const pin = button(b.name, () => {
+      clearTimeout(walking);
+      standing = b.name;
+      place(me, center(spot.shape));
+      me.className = "me walk";
+      walking = setTimeout(() => showBuilding(b), 750);
+    });
+    pin.className = "pin";
+    pin.append(node("small", spot.tag));
+    place(pin, center(spot.shape));
+    return pin;
+  });
+  map.append(art, ...pins, me);
+  return map;
+}
+
 // 캠퍼스 첫 화면: 보고 싶은 건물만 고르고, 언제든 학과 선택으로 넘어간다
 function showCampus() {
   step = null;
-  const grid = node("div", "", "grid");
-  grid.append(...buildings.map(b => {
-    const item = button(b.name, () => showBuilding(b));
-    if (b.sub) item.append(node("small", b.sub));
-    return item;
-  }));
-  page("캠퍼스 둘러보기", null,
+  page("캠퍼스 맵", null,
+    node("p", "동그래: 궁금한 건물을 눌러 봐. 내가 먼저 가 있을게!", "hint"),
+    campusMap(),
     card("", node("p", "동양미래대학교 · 미래를 그리다", "slogan"),
       node("p", "창의적인 전문인 · 바른 인성을 갖춘 교양인 · 봉사하는 사회인"), link(4341)),
-    card("동그래", node("p", "궁금한 건물만 눌러 봐!")),
-    grid,
     card("오시는 길", node("p", "서울시 구로구 경인로 445"),
-      node("p", "1호선 구일역(동양미래대학역) 2번 출구에서 걸어서 7분")));
+      node("p", "1호선 구일역(동양미래대학역) 2번 출구에서 걸어서 7분")),
+    node("p", "지도는 홈페이지 캠퍼스 지도를 단순하게 다시 그린 것이라 실제 거리·모양과 다를 수 있어요.", "note"));
   foot("학과 고르러 가기 ▶", showSelect);
 }
 
@@ -992,7 +1145,7 @@ function showBuilding(b) {
   foot("학과 고르러 가기 ▶", showSelect);
 }
 
-function closeExplore() { $("explore").classList.add("hidden"); }
+function closeExplore() { clearTimeout(walking); $("explore").classList.add("hidden"); }
 
 $("tour").onclick = showCampus;
 $("endTour").onclick = showSelect;
@@ -1000,6 +1153,8 @@ $("exBack").onclick = () => back && back();
 $("exClose").onclick = closeExplore;
 
 $("again").onclick = () => start(episode);
+$("home").onclick = askHome;
+$("endHome").onclick = goHome;
 $("nextEp").onclick = () => start(2);
 $("box").onclick = advance;
 $("chara").onclick = advance;
