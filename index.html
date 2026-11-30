@@ -700,8 +700,8 @@ try { soundOn = localStorage.getItem("donggrae-sound") !== "off"; } catch {}
 
 // [음 높이(Hz), 시작(초), 길이(초), 파형, 크기]
 const effects = {
-  click: [[660, 0, .06, "square", .06]],
-  type: [[520, 0, .03, "triangle", .035]],
+  click: [[660, 0, .06, "square", .028]],
+  type: [[520, 0, .04, "triangle", .09]],
   like: [[523, 0, .1, "triangle", .2], [659, .08, .1, "triangle", .2], [784, .16, .18, "triangle", .2]],
   low: [[260, 0, .12, "sine", .18], [196, .1, .2, "sine", .18]],
   walk: [[180, 0, .06, "square", .07], [220, .17, .06, "square", .07], [180, .34, .06, "square", .07], [220, .51, .06, "square", .07]],
@@ -735,8 +735,8 @@ function sound(name) {
 function playMusic() {
   while (nextBeat < audio.currentTime + .6) {
     const note = melody[beat % melody.length];
-    if (note) tone(note, nextBeat, .34, "sine", .07);
-    if (beat % 4 === 0) tone(bass[(beat / 4) % bass.length], nextBeat, .9, "triangle", .08);
+    if (note) tone(note, nextBeat, .34, "sine", .09);
+    if (beat % 4 === 0) tone(bass[(beat / 4) % bass.length], nextBeat, .9, "triangle", .1);
     beat++;
     nextBeat += .3;
   }
