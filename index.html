@@ -315,6 +315,58 @@
   }
   #explore .pin.done { background: #e6e9ee; opacity: .75; }
   @media (max-height: 500px) { #title #titleBook { font-size: 12px; padding: 3px 14px; } }
+  /* 결과 화면 */
+  #ending {
+    gap: 8px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); overflow-x: hidden;
+    background: radial-gradient(#ffffff14 2px, transparent 2px) 0 0 / 22px 22px, linear-gradient(#34559c, #1c2b57);
+  }
+  #ending > * { position: relative; }
+  #confetti { position: absolute !important; inset: 0; pointer-events: none; overflow: hidden; }
+  #confetti i {
+    position: absolute; top: -16px; left: var(--x); width: 8px; height: 13px; background: var(--c);
+    animation: fall var(--t) linear var(--d) infinite both;
+  }
+  #endBadge {
+    background: linear-gradient(#ffe066, #ffb62e); color: var(--ink); font-weight: 900; font-size: 14px;
+    border: 3px solid #17244a; border-radius: 30px; padding: 3px 18px; box-shadow: 0 4px 0 #0d1838; z-index: 1;
+  }
+  .result {
+    width: 100%; max-width: 380px; background: #fffaf0; color: var(--ink); border: 3px solid #17244a; border-radius: 18px;
+    box-shadow: inset 0 0 0 3px #ffcf3f, 0 6px 0 #0d1838; padding: 10px 14px 12px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; margin-bottom: 4px;
+  }
+  #endChara { height: min(104px, 14dvh); aspect-ratio: 1; object-fit: contain; animation: pop .5s both; }
+  #ending h1 { font-size: 27px; color: #17244a; line-height: 1.2; }
+  #endStars { font-size: 25px; letter-spacing: 5px; color: #ffab00; line-height: 1.1; animation: pop .5s .25s both; }
+  #endText { font-size: 13.5px; line-height: 1.5; }
+  #endStats { width: 100%; display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
+  #endStats .label { font-size: 12px; font-weight: 700; color: #5b6670; }
+  .score { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+  .score .bar { flex: 1; width: auto; height: 14px; background: #17244a; border: 2px solid #17244a; border-radius: 10px; overflow: hidden; }
+  .score .bar i { display: block; height: 100%; background: linear-gradient(#ff8fb3, #f4517f); }
+  .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .slots figure { border: 2px solid #17244a; border-radius: 10px; overflow: hidden; background: #e6eefc; font-size: 12px; font-weight: 700; }
+  .slots img, .slots strong { display: block; width: 100%; height: min(50px, 7dvh); object-fit: cover; }
+  .slots strong { display: flex; align-items: center; justify-content: center; font-size: 22px; color: #8fa0c4; }
+  .found { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .found span { border: 2px dashed #b6bfd0; border-radius: 8px; font-size: 11.5px; padding: 2px; color: #8a94a8; }
+  .found span.have { border: 2px solid #17244a; background: #ffe9a8; color: var(--ink); font-weight: 700; }
+  .row { display: flex; gap: 8px; width: 100%; max-width: 380px; }
+  #ending button, #ending button.sub {
+    min-width: 0; font-size: 14px; padding: 9px; background: linear-gradient(#fff, #dcebff); color: var(--ink);
+    border: 3px solid #17244a; border-radius: 14px; box-shadow: 0 4px 0 #0d1838; margin-bottom: 4px;
+  }
+  .row button { flex: 1; }
+  #ending #nextEp, #ending.last #endTour {
+    background: linear-gradient(#ff8fb3, #f4517f); color: #fff; font-size: 16px; padding: 11px;
+  }
+  #ending #nextEp { width: 100%; max-width: 380px; }
+  #ending #endHome { background: none; border: 0; box-shadow: none; color: #dbe6ff; text-decoration: underline; padding: 2px 10px; margin: 0; }
+  #ending #nextEp:focus-visible, #ending button:hover { filter: brightness(1.07); }
+  #ending small { font-size: 10px; color: #dbe6ff; }
+  @keyframes pop { from { scale: .4; opacity: 0; } 70% { scale: 1.12; } to { scale: 1; opacity: 1; } }
+  @media (max-height: 500px) { #endChara { display: none; } #ending h1 { font-size: 22px; } }
+  @media (prefers-reduced-motion: reduce) { #confetti { display: none; } #endChara, #endStars { animation: none; } }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -357,11 +409,25 @@
     </div>
   </section>
   <section id="ending" class="screen hidden">
-    <h1 id="endTitle"></h1>
-    <p id="endText"></p>
+    <div id="confetti" aria-hidden="true">
+      <i style="--x:6%;--d:0s;--t:5s;--c:#ffcf3f"></i><i style="--x:19%;--d:1.4s;--t:6s;--c:#ff6f9c"></i>
+      <i style="--x:33%;--d:.5s;--t:7s;--c:#7fd67a"></i><i style="--x:48%;--d:2.2s;--t:5.5s;--c:#fff"></i>
+      <i style="--x:62%;--d:.9s;--t:6.5s;--c:#4db6ff"></i><i style="--x:74%;--d:2.8s;--t:5s;--c:#ffcf3f"></i>
+      <i style="--x:86%;--d:.2s;--t:7.5s;--c:#ff6f9c"></i><i style="--x:94%;--d:1.8s;--t:6s;--c:#7fd67a"></i>
+    </div>
+    <span id="endBadge"></span>
+    <div class="result">
+      <img id="endChara" alt="동그래" draggable="false">
+      <h1 id="endTitle"></h1>
+      <div id="endStars"></div>
+      <p id="endText"></p>
+      <div id="endStats"></div>
+    </div>
     <button id="nextEp">방과 후 약속 가기 ▶</button>
-    <button id="endTour" class="sub">학과 다시 고르기</button>
-    <button id="again" class="sub">이번 화 다시 하기</button>
+    <div class="row">
+      <button id="endTour" class="sub">학과 다시 고르기</button>
+      <button id="again" class="sub">이번 화 다시 하기</button>
+    </div>
     <button id="endHome" class="sub">처음 화면으로</button>
     <small>이야기는 창작 · 정보 출처: 동양미래대학교 홈페이지</small>
   </section>
@@ -763,7 +829,8 @@ function lastEnding() {
   return ["아직은 인사하는 사이", "동그래는 기다리는 것도 열심히 한다."];
 }
 
-const ENDING_COUNT = 4;
+const ENDING_NAMES = ["단짝", "홍보대사단 동기", "알아 가는 친구", "아직은 인사하는 사이"];
+const ENDING_COUNT = ENDING_NAMES.length;
 let found = [];
 try { found = JSON.parse(localStorage.getItem("donggrae-endings")) || []; } catch {}
 
@@ -774,21 +841,67 @@ function collect(title) {
 }
 
 function showFound() {
-  $("collection").textContent = found.length ? "🏆 모은 결말 " + found.length + " / " + ENDING_COUNT : "";
+  const n = ENDING_NAMES.filter(name => found.includes(name)).length;
+  $("collection").textContent = n ? "🏆 모은 결말 " + n + " / " + ENDING_COUNT : "";
+}
+
+// 결과 화면의 칸들
+function gaugeBox(max) {
+  const bar = node("div", "", "bar");
+  const fill = node("i");
+  fill.style.width = Math.min(100, like / max * 100) + "%";
+  bar.append(fill);
+  const box = node("div", "", "score");
+  box.append(node("b", "입꼬리"), bar, node("span", like + " / " + max));
+  return box;
+}
+
+// 방과 후 세 칸: 가기 전에는 물음표, 다녀온 뒤에는 건물 사진
+function tripBox() {
+  const box = node("div", "", "slots");
+  for (let i = 0; i < OUTINGS; i++) {
+    const name = trip[i];
+    const slot = node("figure");
+    if (name) {
+      const img = node("img");
+      img.src = IMG + "campus" + (buildings.findIndex(x => x.name === name) + 1) + "-1.jpg";
+      img.alt = "";
+      slot.append(img, node("span", name));
+    } else {
+      slot.append(node("strong", "?"), node("span", "약속 " + (i + 1)));
+    }
+    box.append(slot);
+  }
+  return box;
+}
+
+function endingBox() {
+  const box = node("div", "", "found");
+  box.append(...ENDING_NAMES.map(name => node("span", found.includes(name) ? "★ " + name : "???", found.includes(name) ? "have" : "")));
+  return box;
 }
 
 function finish(ep) {
   busy = true;
   const [title, text] = ep === 1 ? endings.find(e => like >= e[0]).slice(1) : lastEnding();
   if (ep === 2) collect(title);
-  $("endTitle").textContent = title;
-  $("endText").textContent = text + "\n\n입꼬리 " + like + " / " + MAX[ep === 1 ? 1 : 2] + "\n" +
-    (ep === 1 ? "수업이 끝나면 동그래와 약속 " + OUTINGS + "번"
-              : "다녀온 곳: " + trip.join(", ") + "\n모은 결말 " + found.length + " / " + ENDING_COUNT + (found.length < ENDING_COUNT ? ". 다른 선택도 해 볼래?" : ". 전부 모았어!"));
-  $("again").textContent = ep === 1 ? "입학식 다시 하기" : "학과 이야기 다시 보기";
-  $("nextEp").classList.toggle("hidden", ep !== 1);
+  const stars = ep === 1 ? (like >= 70 ? 3 : like >= 40 ? 2 : 1) : (title === "단짝" ? 3 : like >= 100 ? 2 : 1);
+  const costume = ep === 1 ? null : roster.find(c => c.depts.includes(major));
+
+  $("ending").classList.toggle("last", ep === 2);
   $("ending").classList.remove("hidden");
-  $(ep === 1 ? "nextEp" : "endTour").focus();
+  $("endBadge").textContent = ep === 1 ? "🎓 입학식 클리어!" : "🌸 " + major + "의 한 학기";
+  $("endChara").src = IMG + (costume ? costume.img : "char9-1") + ".png";
+  $("endTitle").textContent = title;
+  $("endStars").textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+  $("endText").textContent = text;
+  $("endStats").replaceChildren(gaugeBox(MAX[ep === 1 ? 1 : 2]),
+    node("p", ep === 1 ? "다음은 방과 후 약속 " + OUTINGS + "번!" : "함께 다녀온 곳", "label"), tripBox(),
+    ...(ep === 1 ? [] : [node("p", "모은 결말 " + ENDING_NAMES.filter(n => found.includes(n)).length + " / " + ENDING_COUNT, "label"), endingBox()]));
+  $("again").textContent = ep === 1 ? "입학식 다시 하기" : "학과 이야기 다시";
+  $("nextEp").classList.toggle("hidden", ep !== 1);
+  $("ending").scrollTop = 0;
+  $(ep === 1 ? "nextEp" : "endTour").focus({ preventScroll: true });
 }
 
 // 이야기를 멈추고 첫 화면으로
