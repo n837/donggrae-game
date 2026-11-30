@@ -189,7 +189,7 @@
   .hint { font-weight: 700; font-size: 14px; text-align: center; }
   .map {
     position: relative; align-self: center; flex-shrink: 0; aspect-ratio: 315 / 605;
-    width: clamp(min(290px, 100%), calc((100dvh - 200px) * .52), 100%);
+    width: clamp(min(235px, 100%), calc((100dvh - 305px) * .52), 100%);
     background: #cdeafb; border: 4px solid #fff; border-radius: 18px; overflow: hidden;
     box-shadow: 0 4px 0 #b9d3e2;
   }
@@ -229,6 +229,88 @@
     #ending h1 { font-size: 24px; }
     #ending button { padding: 8px; font-size: 14px; }
   }
+  .tabs {
+    position: sticky; top: -16px; z-index: 3; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+    margin: -16px -16px 0; padding: 8px 10px; background: #eef6fb;
+  }
+  #explore .tabs button { padding: 7px 0; font-size: 12px; white-space: nowrap; border-radius: 20px; }
+  #explore .tabs button.on { background: var(--blue); color: #fff; }
+  .where { font-weight: 700; }
+  .card > button { width: 100%; margin-top: 8px; }
+  /* 게임 UI */
+  #explore {
+    background: radial-gradient(#ffffff14 2px, transparent 2px) 0 0 / 22px 22px, linear-gradient(#34559c, #1c2b57);
+  }
+  #explore header { background: #17244a; border-bottom: 4px solid #ffcf3f; }
+  #explore header h2 { text-shadow: 0 2px 0 #00000080; }
+  #exBody { scrollbar-width: thin; scrollbar-color: #ffcf3f transparent; }
+  #explore button {
+    border: 3px solid #17244a; border-radius: 14px; background: linear-gradient(#fff, #dcebff);
+    box-shadow: 0 5px 0 #0d1838; transition: translate .08s, box-shadow .08s; margin-bottom: 5px;
+  }
+  #explore button:hover, #explore button:focus-visible { background: linear-gradient(#fff7c2, #ffe066); }
+  #explore button:active { translate: 0 4px; box-shadow: 0 1px 0 #0d1838; }
+  #explore header button { margin-bottom: 0; box-shadow: 0 3px 0 #000000aa; }
+  .card { background: #fffaf0; border: 3px solid #17244a; box-shadow: inset 0 0 0 3px #ffcf3f, 0 6px 0 #0d1838; padding: 15px 16px; margin-bottom: 4px; }
+  .card h3 { display: inline-block; background: #17244a; color: #fff; border-radius: 20px; padding: 2px 12px; margin-bottom: 8px; }
+  #exBody > .note, .arrows > span { color: #dbe6ff; }
+  #explore .tabs { background: #17244a; grid-template-columns: repeat(5, 1fr); }
+  #explore .tabs button { margin: 0; padding: 4px 0 5px; font-size: 11px; border-radius: 12px; box-shadow: 0 3px 0 #000000aa; }
+  #explore .tabs button::before { display: block; font-size: 18px; line-height: 1.2; }
+  #explore .tabs button:nth-child(1)::before { content: "🗺️"; }
+  #explore .tabs button:nth-child(2)::before { content: "🏫"; }
+  #explore .tabs button:nth-child(3)::before { content: "🤝"; }
+  #explore .tabs button:nth-child(4)::before { content: "🍔"; }
+  #explore .tabs button:nth-child(5)::before { content: "📚"; }
+  #explore .tabs button.on { background: linear-gradient(#ffe066, #ffb62e); color: var(--ink); translate: 0 2px; box-shadow: 0 1px 0 #000000aa; }
+  .talk { display: flex; align-items: center; gap: 10px; }
+  .talk img { width: 54px; height: 54px; flex-shrink: 0; object-fit: contain; background: #bfe6fa; border: 3px solid #ffcf3f; border-radius: 50%; }
+  .talk p {
+    position: relative; flex: 1; background: #fff; border: 3px solid #17244a; border-radius: 14px;
+    padding: 8px 12px; font-weight: 700; font-size: 14px; line-height: 1.5;
+  }
+  .talk p::before { content: "◀"; position: absolute; left: -13px; top: calc(50% - 9px); color: #17244a; font-size: 12px; }
+  .quest { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 13px; background: #0d183899; border-radius: 20px; padding: 6px 14px; }
+  .quest .bar { flex: 1; height: 12px; background: #0d1838; border: 2px solid #fff; border-radius: 8px; overflow: hidden; width: auto; }
+  .quest .bar i { display: block; height: 100%; background: linear-gradient(#ffe066, #ffb62e); }
+  .quest.clear { background: #c2410c; }
+  .mission.done { background: #e9ffe6; }
+  .mission .where { display: inline-block; background: #ffe9a8; border-radius: 8px; padding: 0 8px; font-size: 13px; }
+  #explore .card > button.go { background: linear-gradient(#ff8fb3, #f4517f); color: #fff; font-size: 17px; margin-top: 10px; }
+  #explore .card > button.go:hover { background: linear-gradient(#ffa6c3, #ff6b95); }
+  #explore .mission.done > button.go { background: linear-gradient(#7fd67a, #3fa84a); }
+  .map { border-color: #ffcf3f; box-shadow: 0 0 0 3px #17244a, 0 8px 0 3px #0d1838; margin: 3px 0 8px; }
+  #explore .pin { background: #fff; margin: 0; box-shadow: 0 4px 0 #17244a; }
+  .stamp {
+    position: absolute; top: -10px; right: -9px; width: 20px; height: 20px; border-radius: 50%;
+    background: #f4517f; color: #fff; font: 700 12px/20px sans-serif; text-align: center; border: 2px solid #fff; box-sizing: content-box;
+  }
+  .scene { position: relative; }
+  .scene .photo { display: block; border: 4px solid #fff; box-shadow: 0 6px 0 #0d1838; }
+  .got {
+    position: absolute; right: 8px; bottom: 8px; background: #f4517f; color: #fff; border: 3px solid #fff;
+    border-radius: 10px; padding: 4px 12px; rotate: -8deg; animation: stampIn .5s .15s both;
+  }
+  .got.again { background: #17244a; }
+  @keyframes stampIn { from { scale: 2.6; opacity: 0; } to { scale: 1; opacity: 1; } }
+  #explore .pick { background: linear-gradient(#bfe6fa 0 68%, #8fd07c 68%); box-shadow: none; margin: 0; }
+  #explore .pick.on { border-color: #ffcf3f; background: linear-gradient(#d4f0ff 0 68%, #a9dc8f 68%); }
+  .pick span { background: #17244a; color: #fff; border-radius: 20px; padding: 3px 14px; }
+  .portrait { background: radial-gradient(ellipse 45% 12% at 50% 92%, #00000055 98%, transparent), radial-gradient(circle, #fff6 30%, transparent 65%); }
+  #exFoot { background: #17244a; border-top: 4px solid #ffcf3f; }
+  #explore #enroll { background: linear-gradient(#ffe066, #ffb62e); color: var(--ink); margin: 0 0 5px; }
+  @media (prefers-reduced-motion: reduce) { .got { animation: none; } }
+  .bg-photo { background: #cfd6da center / cover no-repeat; }
+  #book {
+    position: absolute; top: 88px; left: 12px; z-index: 2; font-size: 12px; padding: 5px 10px;
+    border-width: 2px; border-radius: 20px; opacity: .95;
+  }
+  #title #titleBook {
+    font-size: 14px; padding: 6px 20px; width: auto; background: #fff; color: var(--ink);
+    border-color: #ff9dbb; box-shadow: 0 3px 0 #c93d6c;
+  }
+  #explore .pin.done { background: #e6e9ee; opacity: .75; }
+  @media (max-height: 500px) { #title #titleBook { font-size: 12px; padding: 3px 14px; } }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -248,6 +330,7 @@
   </section>
   <div id="choices"></div>
   <button id="home">처음으로</button>
+  <button id="book">📒 학생수첩</button>
 
   <section id="title" class="screen">
     <div id="petals" aria-hidden="true">
@@ -258,19 +341,20 @@
     <div class="logo">
       <span class="ribbon">동양미래대학교 캠퍼스 라이프</span>
       <h1><span>동그래랑</span><span>한 학기</span></h1>
-      <p>♥ 제1·2화 공개 ♥</p>
+      <p>♥ 입학식부터 방과 후까지 ♥</p>
     </div>
     <img class="hero" src="img/char9-1.png" alt="입학식 복장의 동그래" draggable="false">
     <div class="menu">
       <p class="hello">"어서 와! 기다리고 있었어!"</p>
       <button id="tour">▶ 시작하기</button>
+      <button id="titleBook">📒 학생수첩</button>
       <small>이야기는 창작 · 정보 출처: 동양미래대학교 홈페이지</small>
     </div>
   </section>
   <section id="ending" class="screen hidden">
     <h1 id="endTitle"></h1>
     <p id="endText"></p>
-    <button id="nextEp">제2화 보기 ▶</button>
+    <button id="nextEp">방과 후 약속 가기 ▶</button>
     <button id="endTour" class="sub">학과 다시 고르기</button>
     <button id="again" class="sub">이번 화 다시 하기</button>
     <button id="endHome" class="sub">처음 화면으로</button>
@@ -416,6 +500,31 @@ const script = [
   { finish: 2 },
 ];
 
+// 방과 후 장소 장면 (사건과 대사는 창작, 시설 정보는 홈페이지 기준)
+// [동그래 첫마디, 정보 대사, 지문, 선택지 [말, 호감, 대답]]
+const trips = {
+  "1호관": ["여기가 대학본부야. 어른스러운 냄새가 나.","4층 학생서비스센터에서 휴학, 복학, 장학금을 도와줘. 취업지원센터도 4층!","동그래가 증명서발급기를 한참 바라본다.",[["\"장학금부터 알아보자.\"",20,"계획적이다! 받으면 간식... 아니, 축하해 줄게."],["\"증명서에 BLUE형도 나와?\"",15,"안 나온대. 벌써 물어봤어."],["\"어려워 보여. 나가자.\"",5,"알았어. 필요할 때 다시 같이 오자."]]],
+  "도서관": ["1층에 홍보대사단실이 있어. 내가 보통 여기 있어!","1층에는 D-Study, 4층과 5층에는 쉬는 라운지랑 VR룸도 있어.","동그래가 의자를 두 개 끌어왔다. 하나는 머리용인 것 같다.",[["\"홍보대사는 무슨 일을 해?\"",20,"학교 자랑하기! 지금 너한테 하는 것처럼."],["\"여기서 같이 공부할까?\"",20,"좋아! 나는 옆에서 열심히 응원할게."],["\"조용해서 잠이 올 것 같아.\"",5,"자면 내가 입꼬리로 지켜 줄게."]]],
+  "2호관": ["여기 1층에는 칵테일 실습실이 있대!","4층에는 교수학습지원센터도 있어. 공부 방법이 궁금하면 기억해 둬.","동그래가 문틈으로 실습실을 들여다본다. 눈이 먼저 들어갔다.",[["\"파란 음료를 만들어 줄게.\"",20,"나를 마시는 건 아니지? 좋아!"],["\"구경만 하고 가자.\"",15,"응. 눈으로만 마실게."],["\"나는 물이 좋아.\"",5,"담백하다. 물색 친구구나."]]],
+  "3호관": ["힘든 일이 생기면 1층을 기억해.","1층에 학생상담센터랑 보건실이 있어. 총학생회도 1층이야.","방금까지 뛰어다니던 동그래가 갑자기 진지해졌다.",[["\"너도 힘들 때 있어?\"",20,"문이 좁을 때. ...그리고 아무도 안 놀아 줄 때."],["\"기억해 둘게. 고마워.\"",15,"상담센터에 가는 건 멋진 일이야."],["\"나는 튼튼해서 괜찮아.\"",5,"좋아. 그래도 위치는 알아 두자!"]]],
+  "4호관": ["실험실습실이 층층이 있는 건물이야!","2층에는 기계공학부랑 로봇자동화공학부 사무실, 6층에는 취미동아리 C.I Lab이 있어.","어디선가 기계 돌아가는 소리가 난다. 동그래도 따라 돈다.",[["\"6층 동아리 구경 가자.\"",20,"계단으로? ...좋아, 네가 가면 나도 가."],["\"기계 소리 흉내 내 봐.\"",15,"위이이잉. 어때, 취업할 수 있겠어?"],["\"어지러우니까 그만 돌아.\"",5,"멈췄어. 세상이 대신 도네."]]],
+  "5호관": ["여기 1층에 튜터링카페가 있어!","지하에는 스마트융합제작 실습실도 있대. 만드는 공간이야.","동그래가 빈 노트를 펼치고 선생님 표정을 짓는다.",[["\"선생님, 알려 주세요.\"",20,"1교시는 옆으로 걷기입니다."],["\"뭔가 같이 만들어 볼까?\"",15,"문을 넓히는 장치부터!"],["\"공부는 내일부터.\"",5,"내일의 너에게 전해 둘게."]]],
+  "6호관": ["지하 3층에 휘트니스센터가 있어. 운동하러 갈래?","평일 오전 9시부터 밤 9시까지 열어. 갤러리도 있는 건물이야.","동그래가 준비운동을 한다. 팔이 머리까지 닿지 않는다.",[["\"같이 스트레칭하자.\"",20,"머리 빼고 다 펴졌어!"],["\"갤러리를 보러 가자.\"",15,"좋아. 작품 옆에서는 내가 작품처럼 서 있을게."],["\"숨쉬기 운동만 할래.\"",5,"꾸준함이 중요하지. 습, 하."]]],
+  "7호관": ["여기는 생활환경공학부 건물이야.","설계실이랑 동아리실이 있어. 건축, 실내, 시각, AR·VR 친구들이 여기 모여.","누군가의 모형 앞에서 동그래가 숨을 참고 있다.",[["\"우리 모형도 만들어 보자.\"",20,"내 방 문은 아주 넓게 해 줘."],["\"조용히 지나가자.\"",15,"응. 옆으로, 살금살금."],["\"이거 눌러 봐도 돼?\"",5,"안 돼! 내 심장이 눌렸어."]]],
+  "8호관": ["드디어 간식의 성지다!","3층 식당은 점심이 11시부터 2시까지야. 1층에는 CU랑 써브웨이도 있어.","동그래의 눈이 메뉴판과 나를 번갈아 본다.",[["\"같이 밥 먹자.\"",20,"좋아! 네 앞자리는 내가 맡을게. 두 칸 필요하지만."],["\"써브웨이는 어때?\"",15,"고를 게 많아! 나는 고르는 데 한 시간 걸려."],["\"나는 다이어트 중이야.\"",5,"그럼 나는 네 몫까지 냄새를 맡을게."]]],
+};
+for (const [name, [hello, fact, narration, options]] of Object.entries(trips)) {
+  script.push(
+    { label: "p-" + name, place: name, photo: name, hide: true, side: false },
+    { say: ["동그래", hello], costume: "casual", show: true, face: "wow", hop: true },
+    { say: ["동그래", fact], face: "smile" },
+    { say: ["나", narration] },
+    { choice: options.map(([text, like], i) => ({ text, like, to: "p-" + name + "-" + i })) },
+    ...options.map(([, , reply], i) => ({ label: "p-" + name + "-" + i, say: ["동그래", reply], face: "smile", hop: true, goto: "tripEnd" })),
+  );
+}
+script.push({ label: "tripEnd", tripEnd: true });
+
 // 학과별 동그래의 한마디 (창작)
 const gags = {
   "기계공학과": "저 기계, 돌아간다! 나도 같이 돌아도 돼?",
@@ -499,7 +608,9 @@ function fill(text) {
 
 const $ = id => document.getElementById(id);
 // 화마다 쌓이는 호감도 최댓값
-const MAX = { 1: 85, 2: 145 };
+const MAX = { 1: 85, trip: 145, 2: 205 };
+const OUTINGS = 3;
+let trip = [], screen = "", bookFrom = "";
 let episode = 1, saved = 0;
 let major = "", index = 0, like = 0, typing = null, fullText = "", busy = false;
 
@@ -536,9 +647,16 @@ function jump(label) {
 function run() {
   const s = script[index];
   if (s.place) $("place").textContent = s.place;
-  if (s.bg) $("bg").className = "bg-" + s.bg;
+  if (s.bg) {
+    $("bg").className = "bg-" + s.bg;
+    $("bg").style.backgroundImage = "";
+  }
+  if (s.photo) {
+    $("bg").className = "bg-photo";
+    $("bg").style.backgroundImage = "url(" + IMG + "campus" + (buildings.findIndex(b => b.name === s.photo) + 1) + "-1.jpg)";
+  }
   if (s.hide) $("chara").classList.remove("on");
-  if (s.costume) dress(roster.find(c => c.depts.includes(major)));
+  if (s.costume) dress(s.costume === "casual" ? { img: "char2-2", name: "후드" } : roster.find(c => c.depts.includes(major)));
   if (s.show) $("chara").classList.add("on");
   if ("side" in s) $("chara").classList.toggle("side", s.side);
   if (s.face) face(s.face);
@@ -554,6 +672,10 @@ function run() {
     showChoices(s.choice);
   } else if (s.branch) {
     jump(s.branch());
+  } else if (s.tripEnd) {
+    busy = true;
+    if (trip.length < OUTINGS) showOuting();
+    else start(2);
   } else if (s.finish) {
     finish(s.finish);
   } else {
@@ -608,21 +730,27 @@ function dress(c) {
   $("chara").alt = c ? c.name + " 복장의 동그래" : "입학식 복장의 동그래";
 }
 
-const endings = {
-  1: [[70, "벌써 단짝?", "동그래의 입꼬리가 내려올 생각을 안 한다."],
-      [40, "밥친구 후보", "동그래가 당신의 이름을 외우려고 노력 중이다."],
-      [0, "아직은 투명색", "그래도 동그래는 내일 또 말을 걸 것이다."]],
-  2: [[115, "세트 메뉴", "동그래가 어딜 가든 당신 몫까지 두 자리를 맡는다."],
-      [70, "견학 메이트", "다음 견학 일정이 벌써 세 개 잡혔다."],
-      [0, "천천히 친구", "동그래는 기다리는 것도 열심히 한다."]],
-};
+// 1화 중간 결말
+const endings = [[70, "벌써 단짝?", "동그래의 입꼬리가 내려올 생각을 안 한다."],
+  [40, "밥친구 후보", "동그래가 당신의 이름을 외우려고 노력 중이다."],
+  [0, "아직은 투명색", "그래도 동그래는 내일 또 말을 걸 것이다."]];
+
+// 마지막 결말: 호감도와 다녀온 곳에 따라 달라진다
+function lastEnding() {
+  if (like >= 170) return ["단짝", "동그래가 어딜 가든 당신 몫까지 두 자리를 맡는다."];
+  if (trip.includes("도서관") && like >= 130) return ["홍보대사단 동기", "동그래가 홍보대사단실에 당신의 의자를 하나 더 놓았다."];
+  if (like >= 100) return ["알아 가는 친구", "다음 약속이 벌써 세 개 잡혔다."];
+  return ["아직은 인사하는 사이", "동그래는 기다리는 것도 열심히 한다."];
+}
 
 function finish(ep) {
   busy = true;
-  const [, title, text] = endings[ep].find(e => like >= e[0]);
+  const [title, text] = ep === 1 ? endings.find(e => like >= e[0]).slice(1) : lastEnding();
   $("endTitle").textContent = title;
-  $("endText").textContent = text + "\n\n입꼬리 " + like + " / " + MAX[ep] + "\n" +
-    (ep === 1 ? "제2화로 이어집니다" : "여기까지야. 함께해 줘서 고마워!");
+  $("endText").textContent = text + "\n\n입꼬리 " + like + " / " + MAX[ep === 1 ? 1 : 2] + "\n" +
+    (ep === 1 ? "수업이 끝나면 동그래와 약속 " + OUTINGS + "번"
+              : "다녀온 곳: " + trip.join(", ") + "\n결말은 4가지. 다른 선택도 해 볼래?");
+  $("again").textContent = ep === 1 ? "입학식 다시 하기" : "학과 이야기 다시 보기";
   $("nextEp").classList.toggle("hidden", ep !== 1);
   $("ending").classList.remove("hidden");
   $(ep === 1 ? "nextEp" : "endTour").focus();
@@ -635,6 +763,7 @@ function goHome() {
   $("choices").style.display = "none";
   $("ending").classList.add("hidden");
   $("title").classList.remove("hidden");
+  closeExplore();
   $("home").textContent = "처음으로";
 }
 
@@ -649,21 +778,69 @@ function askHome() {
   armed = setTimeout(() => { $("home").textContent = "처음으로"; }, 3000);
 }
 
-// 1화는 처음부터, 2화는 1화에서 쌓은 호감도를 이어받는다
+// 1화는 처음부터. 2화는 방과 후까지 쌓은 호감도를 이어받는다
 function start(ep) {
   clearInterval(typing);
   typing = null; busy = false;
-  if (ep === 2 && episode === 1) saved = like;
+  if (ep === 2) {
+    if (episode !== 2) saved = like;
+    like = saved;
+  } else {
+    like = 0;
+    trip = [];
+    standing = null;
+  }
   episode = ep;
-  like = ep === 2 ? saved : 0;
   gauge();
   $("chara").classList.remove("on", "side", "hop");
   dress(null);
+  closeExplore();
   $("title").classList.add("hidden");
   $("ending").classList.add("hidden");
   face("smile");
   jump(ep === 2 ? "ep2" : "start");
   $("box").focus();
+}
+
+// 방과 후: 지도에서 갈 곳을 고른다
+function showOuting() {
+  episode = "trip";
+  step = null;
+  busy = true;
+  $("ending").classList.add("hidden");
+  gauge();
+  const lines = ["수업 끝! 오늘 약속은 세 번이야. 어디부터 갈까?", "재밌었어! 두 번 남았어. 다음은 어디?", "마지막 한 곳! 신중하게 골라 줘."];
+  const count = node("div", "", "quest");
+  const bar = node("div", "", "bar");
+  const fill = node("i");
+  fill.style.width = (trip.length / OUTINGS * 100) + "%";
+  bar.append(fill);
+  count.append(node("b", "🌇 방과 후 약속"), bar, node("span", trip.length + " / " + OUTINGS));
+  page("어디 갈까?", null, count, campusMap(b => {
+    trip.push(b.name);
+    closeExplore();
+    busy = false;
+    jump("p-" + b.name);
+  }, trip), talk(lines[trip.length]));
+  screen = "outing";
+  $("exClose").textContent = "처음으로";
+  foot("📒 학생수첩 보기", openBook);
+}
+
+// 학생수첩: 이야기 중에 열어 보는 학교 정보
+function openBook() {
+  bookFrom = screen === "outing" ? "outing" : "";
+  showCampus();
+}
+
+function closeScreen() {
+  if (screen === "book" && bookFrom === "outing") return showOuting();
+  // 약속 도중에는 두 번 눌러야 나간다
+  if (screen === "outing") {
+    if ($("exClose").textContent === "처음으로") return $("exClose").textContent = "한 번 더!";
+    return goHome();
+  }
+  closeExplore();
 }
 
 // ── 대학·학과 탐방 ─────────────────────────────
@@ -847,6 +1024,7 @@ function link(page) {
 
 function page(title, previous, ...children) {
   clearTimeout(walking);
+  $("exClose").textContent = "닫기";
   back = previous;
   $("exTitle").textContent = title;
   $("exBack").classList.toggle("hidden", !previous);
@@ -935,8 +1113,9 @@ function showSelect() {
   arrows.append(button("◀ 이전", () => select(picked - 1, "smooth")), count,
     button("다음 ▶", () => select(picked + 1, "smooth")));
   step = d => select(picked + d, "smooth");
+  screen = "select";
 
-  page("학과를 골라 줘!", showCampus,
+  page("학과를 골라 줘!", null,
     list, arrows, info);
   select(picked, "instant");
 }
@@ -950,14 +1129,14 @@ function showDept(c, name) {
       node("p", years ? years + " 과정" : "", "note"))];
   if (study) {
     // 대사용 조사("을", "를")는 목록에서는 뗀다
-    parts.push(card("배우는 것", node("p", study.replace(/[을를]$/, ""))),
-      card("졸업 후 진로", node("p", jobs)),
-      card("도전할 수 있는 자격증", node("p", certs)));
+    parts.push(card("📘 배우는 것", node("p", study.replace(/[을를]$/, ""))),
+      card("🎯 졸업 후 진로", node("p", jobs)),
+      card("🏅 도전할 수 있는 자격증", node("p", certs)));
   } else {
     parts.push(card("전공 선택", node("p", "첫 학기에 적성을 탐색하고 전공을 골라요. 진로와 자격증은 고른 전공을 따라가요.")));
   }
   const list = clubs[name];
-  if (list) parts.push(card("전공동아리 " + list.length + "곳",
+  if (list) parts.push(card("🤝 전공동아리 " + list.length + "곳",
     ...list.map(([club, text]) => {
       const item = node("p", "", "club");
       item.append(node("b", club), node("span", text));
@@ -1037,7 +1216,7 @@ const spots = {
   "5호관":  { tag: "실습", roof: "#4fd0b0", shape: [[374,243],[450,240],[450,264],[422,272],[374,272]] },
   "6호관":  { tag: "휘트니스", roof: "#8f9bff", shape: [[190,250],[359,250],[359,283],[195,283]] },
   "7호관":  { tag: "생활환경", roof: "#e98bd0", shape: [[161,160],[188,154],[205,220],[190,253],[177,226]] },
-  "8호관":  { tag: "식당·CU", roof: "#ff6b5c", shape: [[335,380],[368,380],[368,412],[335,412]] },
+  "8호관":  { tag: "식당·CU", roof: "#ff6b5c", shape: [[325,380],[358,380],[358,412],[325,412]] },
 };
 const GATE = [695, 340];
 let standing = null, walking;
@@ -1081,7 +1260,8 @@ function mapArt() {
     "</svg>";
 }
 
-function campusMap() {
+// pick: 건물에 도착하면 할 일, done: 이미 다녀온 곳
+function campusMap(pick, done = []) {
   const place = (node, p) => {
     const [x, y] = turn(p);
     node.style.left = (x / 315 * 100) + "%";
@@ -1097,33 +1277,147 @@ function campusMap() {
   const pins = buildings.map(b => {
     const spot = spots[b.name];
     const pin = button(b.name, () => {
+      if (done.includes(b.name)) return;
       clearTimeout(walking);
       standing = b.name;
       place(me, center(spot.shape));
       me.className = "me walk";
-      walking = setTimeout(() => showBuilding(b), 750);
+      walking = setTimeout(() => pick(b), 750);
     });
-    pin.className = "pin";
+    pin.className = done.includes(b.name) ? "pin done" : "pin";
+    if (done.includes(b.name)) pin.append(node("i", "★", "stamp"));
     pin.append(node("small", spot.tag));
     place(pin, center(spot.shape));
     return pin;
   });
   map.append(art, ...pins, me);
+  walkTo = name => pins[buildings.findIndex(b => b.name === name)].onclick();
   return map;
 }
 
-// 캠퍼스 첫 화면: 보고 싶은 건물만 고르고, 언제든 학과 선택으로 넘어간다
-function showCampus() {
-  step = null;
-  page("캠퍼스 맵", null,
-    node("p", "동그래: 궁금한 건물을 눌러 봐. 내가 먼저 가 있을게!", "hint"),
-    campusMap(),
+// 시설: [이름, 건물, 층, 설명, 이용시간]. 홈페이지 캠퍼스안내 원문을 줄임
+const places = {
+  "지원센터": [
+    ["학생서비스센터", "1호관", "4층", "휴학·복학, 수업, 장학 업무"],
+    ["취업지원센터", "1호관", "4층", "취업 상담과 지원"],
+    ["현장실습지원센터", "1호관", "4층", "현장실습 지원"],
+    ["국제교류센터", "1호관", "2층", "국제교류, 같은 층에 유학생지원실"],
+    ["입시지원팀", "1호관", "1층", "입시 업무"],
+    ["학생상담센터", "3호관", "1층", "고민을 상담자와 함께 해결하는 상담실", "평일 09:00~18:00"],
+    ["보건실", "3호관", "1층", "건강하고 안전한 학교생활을 위한 보건서비스", "학기 중 평일 09:00~21:00, 방학 미운영"],
+    ["장애학생지원실", "3호관", "1층", "장애 학생의 교육활동과 생활 편의 지원", "평일 09:00~18:00"],
+    ["교수학습지원센터", "2호관", "4층", "교수와 학습 지원"],
+  ],
+  "편의시설": [
+    ["식당", "8호관", "3층", "학생 식당", "점심 11:00~14:00, 저녁 16:30~18:00 (주문 17:30까지), 주말·공휴일 미운영, 방학은 점심만"],
+    ["CU 편의점", "8호관", "1층", "시중가보다 10% 할인, 택배 서비스", "학기 중 08:00~21:30, 방학 09:00~18:00"],
+    ["써브웨이", "8호관", "1층", "샌드위치 전문점", "학기 중 08:00~22:00"],
+    ["서점·문구점", "8호관", "2층", "교재 판매, 인쇄와 복사", "학기 중 09:00~20:00, 방학 10:00~16:00, 주말·공휴일 미운영"],
+    ["카페 (제주몰빵)", "8호관", "2층", "스터디와 휴식을 할 수 있는 공간", "학기 중 09:00~20:00, 방학 09:00~21:00, 주말 10:00~20:00"],
+    ["증명서발급기·ATM", "1호관", "4층", "ATM은 8호관 1층에도 있음", "ATM 평일 09:00~20:00"],
+    ["휘트니스센터", "6호관", "지하 3층", "학생과 교직원의 건강증진 공간", "평일 09:00~21:00, 주말·공휴일 미운영"],
+    ["여학생휴게실", "3호관", "1층", "소파, 사물함 등을 갖춘 휴식 공간", "학기 중 평일 08:30~22:00"],
+  ],
+  "학습공간": [
+    ["D-Study · D-Culture", "도서관", "1층", "그룹 스터디와 문화 공간", "학기 중 평일 09:00~22:00, 토·공휴일 09:00~18:00"],
+    ["주제 자료실", "도서관", "2·3·6층", "어문학, 과학기술, 인문사회 자료", "학기 중 평일 09:00~21:00"],
+    ["그룹스터디룸", "도서관", "여러 층", "토론과 회의 공간, 도서관 홈페이지에서 신청", "학기 중 평일 09:00~21:00"],
+    ["톡톡마루·너나마루", "도서관", "4층", "라운지, 충전 공간, 카페 라운지", "학기 중 평일 09:00~21:00"],
+    ["별별마루", "도서관", "5층", "오디토리움, VR룸, 다목적 공간", "학기 중 평일 09:00~21:00"],
+    ["열린마루", "도서관", "5층", "학술DB 검색, 문서 작업·출력, OTT 시청", "학기 중 평일 09:00~21:00"],
+    ["튜터링카페", "5호관", "1층", "튜터링 공간"],
+  ],
+};
+const tabLines = {
+  "지도": "궁금한 건물을 눌러 봐. 내가 먼저 가 있을게!",
+  "대학": "우리 학교가 어떤 곳인지 알려 줄게!",
+  "지원센터": "어려운 일이 생기면 혼자 끙끙대지 마!",
+  "편의시설": "배고플 땐 8호관! 이건 꼭 외워.",
+  "학습공간": "공부도 쉬는 것도 도서관에서 돼!",
+};
+const history = [
+  ["1939", "학교 설립 (토목과, 기계과)"],
+  ["1965", "동양공업고등전문학교 개교"],
+  ["1976", "효성그룹 조홍제 이사장 인수"],
+  ["1979", "동양공업전문대학"],
+  ["2012", "동양미래대학교로 교명 변경"],
+  ["2021", "유지취업률 전국 1위"],
+  ["2025", "새로운 비전 선포"],
+];
+let walkTo;
+
+const icons = {
+  "학생서비스센터": "🎫", "취업지원센터": "💼", "현장실습지원센터": "🛠️", "국제교류센터": "🌏", "입시지원팀": "📮",
+  "학생상담센터": "💬", "보건실": "🩹", "장애학생지원실": "♿", "교수학습지원센터": "🧑‍🏫",
+  "식당": "🍚", "CU 편의점": "🏪", "써브웨이": "🥪", "서점·문구점": "📖", "카페 (제주몰빵)": "☕", "증명서발급기·ATM": "🏧",
+  "휘트니스센터": "🏋️", "여학생휴게실": "🛋️",
+  "D-Study · D-Culture": "✏️", "주제 자료실": "📚", "그룹스터디룸": "👥", "톡톡마루·너나마루": "🔌", "별별마루": "🥽",
+  "열린마루": "💻", "튜터링카페": "🧃",
+};
+
+// 동그래 얼굴과 말풍선
+function talk(text) {
+  const box = node("div", "", "talk");
+  const face = node("img");
+  face.src = IMG + "char2-2.png";
+  face.alt = "동그래";
+  box.append(face, node("p", text));
+  return box;
+}
+
+
+function rows(list) {
+  return list.map(([head, body]) => {
+    const row = node("p", "", "club");
+    row.append(node("b", head), node("span", body));
+    return row;
+  });
+}
+
+function aboutParts() {
+  return [
     card("", node("p", "동양미래대학교 · 미래를 그리다", "slogan"),
-      node("p", "창의적인 전문인 · 바른 인성을 갖춘 교양인 · 봉사하는 사회인"), link(4341)),
+      node("p", "DESIGN YOUR MIRAE, DESIGN YOUR FUTURE")),
+    card("비전", node("p", "시대의 요구에 부응하는 실무교육을 선도하는 대학")),
+    card("인재상", node("p", "창의적인 전문인 · 바른 인성을 갖춘 교양인 · 봉사하는 사회인"), link(4341)),
+    card("걸어온 길", ...rows(history), link(4354)),
+    card("학부", node("p", "기계공학부, 로봇자동화공학부, 전기전자통신공학부, 컴퓨터공학부, 생활환경공학부, 경영학부, 그리고 자유전공학과와 교양과")),
     card("오시는 길", node("p", "서울시 구로구 경인로 445"),
       node("p", "1호선 구일역(동양미래대학역) 2번 출구에서 걸어서 7분")),
-    node("p", "지도는 홈페이지 캠퍼스 지도를 단순하게 다시 그린 것이라 실제 거리·모양과 다를 수 있어요.", "note"));
-  foot("학과 고르러 가기 ▶", showSelect);
+  ];
+}
+
+function placeParts(tab) {
+  return places[tab].map(([name, building, floor, what, hours]) => {
+    const parts = [node("p", building + " " + floor, "where"), node("p", what)];
+    if (hours) parts.push(node("p", hours, "note"));
+    const go = button("📍 지도에서 보기", () => {
+      showCampus("지도");
+      walkTo(building);
+    });
+    go.className = "go";
+    parts.push(go);
+    const item = card((icons[name] || "⭐") + " " + name, ...parts);
+    item.className = "card mission";
+    return item;
+  });
+}
+
+// 학생수첩 첫 화면
+function showCampus(tab = "지도") {
+  step = null;
+  const tabs = node("div", "", "tabs");
+  tabs.append(...Object.keys(tabLines).map(name => {
+    const item = button(name, () => showCampus(name));
+    if (name === tab) item.className = "on";
+    return item;
+  }));
+  const parts = tab === "지도"
+    ? [campusMap(showBuilding), talk(tabLines[tab]), node("p", "지도는 홈페이지 캠퍼스 지도를 단순하게 다시 그린 것이라 실제 거리·모양과 다를 수 있어요.", "note")]
+    : tab === "대학" ? aboutParts()
+    : [...placeParts(tab), node("p", "운영 시간은 달라질 수 있어요. 출처: 대학 홈페이지 (2026-11-30 기준)", "note")];
+  page("학생수첩", null, tabs, ...(tab === "지도" ? [] : [talk(tabLines[tab])]), ...parts);
+  screen = "book";
 }
 
 function showBuilding(b) {
@@ -1136,32 +1430,34 @@ function showBuilding(b) {
   const photo = node("img", "", "photo");
   photo.src = IMG + "campus" + (buildings.indexOf(b) + 1) + "-1.jpg";
   photo.alt = b.name + " 사진";
-  page(b.name, showCampus,
+  page(b.name, () => showCampus(),
     photo,
-    card("동그래", node("p", b.line)),
-    card(b.sub ? "주요 시설 · " + b.sub : "주요 시설", ...rows,
+    talk(b.line),
+    card(b.sub ? "🔍 주요 시설 · " + b.sub : "🔍 주요 시설", ...rows,
       node("p", "운영 시간은 방학 등에 달라질 수 있어요. 사진·정보: 대학 홈페이지", "note")),
     card("더 자세히 알고 싶다면", link(4433 + buildings.indexOf(b))));
-  foot("학과 고르러 가기 ▶", showSelect);
+  screen = "book";
 }
 
-function closeExplore() { clearTimeout(walking); $("explore").classList.add("hidden"); }
+function closeExplore() { clearTimeout(walking); screen = ""; $("explore").classList.add("hidden"); }
 
-$("tour").onclick = showCampus;
+$("tour").onclick = showSelect;
+$("titleBook").onclick = openBook;
+$("book").onclick = openBook;
 $("endTour").onclick = showSelect;
 $("exBack").onclick = () => back && back();
-$("exClose").onclick = closeExplore;
+$("exClose").onclick = closeScreen;
 
 $("again").onclick = () => start(episode);
 $("home").onclick = askHome;
 $("endHome").onclick = goHome;
-$("nextEp").onclick = () => start(2);
+$("nextEp").onclick = showOuting;
 $("box").onclick = advance;
 $("chara").onclick = advance;
 $("bg").onclick = advance;
 document.addEventListener("keydown", e => {
   if ((e.key === " " || e.key === "Enter") && !e.target.closest("button")
-      && $("title").classList.contains("hidden") && !e.repeat) {
+      && $("title").classList.contains("hidden") && $("explore").classList.contains("hidden") && !e.repeat) {
     e.preventDefault();
     advance();
   }
