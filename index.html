@@ -387,6 +387,17 @@
     52% { scale: calc(var(--size, 1) * .88) calc(var(--size, 1) * 1.13); }
     78% { scale: calc(var(--size, 1) * 1.05) calc(var(--size, 1) * .96); }
   }
+  /* 결과 화면의 소리 버튼은 위 모서리에 작게, 배지는 그 자리를 피한다 */
+  #ending:not(.hidden) ~ #sound { top: 8px; right: 6px; width: 34px; height: 34px; font-size: 15px; }
+  #endBadge { max-width: calc(100% - 64px); text-align: center; }
+  @media (max-height: 500px) {
+    /* 가로 화면: 선택지는 왼쪽 버튼들을 피해 가운데에 */
+    #choices { padding: 8px 118px; gap: 6px; }
+    #choices button { font-size: 13px; padding: 8px 6px; }
+    .portrait { height: 96px; }
+  }
+  #explore header h2 { word-break: break-all; line-height: 1.25; }
+  #endBadge { text-wrap: balance; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -814,6 +825,7 @@ function face(kind) {
 }
 
 function type(text) {
+  clearInterval(typing);
   fullText = text;
   let n = 0;
   $("text").textContent = "";
