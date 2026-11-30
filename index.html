@@ -54,13 +54,14 @@
 
   /* 이야기 속 동그래 */
   #chara {
-    position: absolute; left: 50%; bottom: 25%; width: 64%; transform: translateX(-50%);
+    position: absolute; left: 0; right: 0; margin-inline: auto; bottom: 25%; width: 64%;
     transition: transform .35s, opacity .25s; opacity: 0;
   }
   #chara.on { opacity: 1; }
-  #chara.side { transform: translateX(-50%) scaleX(.28); }
+  #chara.side.flat { rotate: 0deg; }
+  #chara.side { transform: perspective(600px) rotateY(48deg); }
   #chara.hop { animation: hop .4s; }
-  #chara.wow { scale: 1.1; }
+  #chara.wow { --size: 1.1; scale: 1.1; }
   #chara.flat { rotate: -6deg; }
   @keyframes hop { 50% { margin-bottom: 24px; } }
 
@@ -376,13 +377,15 @@
   /* 스쿼시 앤 스트레치: 발바닥을 기준으로 */
   #chara, #title .hero, #endChara, .portrait { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   #chara, #title .hero, #endChara, .portrait { transform-origin: 50% 100%; }
-  #chara.squish, #title .hero.squish, #endChara.squish, .portrait.squish { animation: squish .55s ease-out; }
+  #chara.squish, .portrait.squish { animation: squish .3s ease-out; }
+  /* 원래 있던 움직임은 이어 두고 효과만 더한다 */
+  #title .hero.squish { animation: float 3s ease-in-out infinite, squish .3s ease-out; }
+  #endChara.squish { animation: pop .5s both, squish .3s ease-out; }
   @keyframes squish {
-    0%, 100% { scale: 1 1; }
-    22% { scale: 1.3 .7; }
-    44% { scale: .82 1.2; }
-    64% { scale: 1.12 .9; }
-    82% { scale: .96 1.04; }
+    0%, 100% { scale: var(--size, 1) var(--size, 1); }
+    25% { scale: calc(var(--size, 1) * 1.22) calc(var(--size, 1) * .76); }
+    52% { scale: calc(var(--size, 1) * .88) calc(var(--size, 1) * 1.13); }
+    78% { scale: calc(var(--size, 1) * 1.05) calc(var(--size, 1) * .96); }
   }
   .hidden { display: none !important; }
 </style>
