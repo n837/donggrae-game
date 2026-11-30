@@ -373,6 +373,17 @@
   }
   #pop { top: 96px; }
   #explore header h2 { margin-right: auto; }
+  /* 스쿼시 앤 스트레치: 발바닥을 기준으로 */
+  #chara, #title .hero, #endChara, .portrait { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #chara, #title .hero, #endChara, .portrait { transform-origin: 50% 100%; }
+  #chara.squish, #title .hero.squish, #endChara.squish, .portrait.squish { animation: squish .55s ease-out; }
+  @keyframes squish {
+    0%, 100% { scale: 1 1; }
+    22% { scale: 1.3 .7; }
+    44% { scale: .82 1.2; }
+    64% { scale: 1.12 .9; }
+    82% { scale: .96 1.04; }
+  }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -841,7 +852,7 @@ function run() {
   if ("side" in s) $("chara").classList.toggle("side", s.side);
   if (s.face) face(s.face);
   if (s.hop) {
-    $("chara").classList.remove("hop");
+    $("chara").classList.remove("hop", "squish");
     void $("chara").getBoundingClientRect();
     $("chara").classList.add("hop");
   }
@@ -1725,8 +1736,17 @@ $("home").onclick = askHome;
 $("endHome").onclick = goHome;
 $("nextEp").onclick = showOuting;
 $("box").onclick = advance;
-$("chara").onclick = advance;
-$("bg").onclick = advance;
+
+// 동그래를 누르면 말랑하게 찌그러졌다가 돌아온다 (대화는 넘어가지 않는다)
+function squish(el) {
+  el.classList.remove("squish", "hop");
+  void el.offsetWidth;
+  el.classList.add("squish");
+  el.onanimationend = () => el.classList.remove("squish");
+}
+document.addEventListener("click", e => {
+  if (e.target.matches("#chara, #title .hero, #endChara, .portrait")) squish(e.target);
+});
 document.addEventListener("keydown", e => {
   if ((e.key === " " || e.key === "Enter") && !e.target.closest("button")
       && $("title").classList.contains("hidden") && $("explore").classList.contains("hidden") && !e.repeat) {
