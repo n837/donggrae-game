@@ -367,6 +367,12 @@
   @keyframes pop { from { scale: .4; opacity: 0; } 70% { scale: 1.12; } to { scale: 1; opacity: 1; } }
   @media (max-height: 500px) { #endChara { display: none; } #ending h1 { font-size: 22px; } }
   @media (prefers-reduced-motion: reduce) { #confetti { display: none; } #endChara, #endStars { animation: none; } }
+  #sound {
+    position: absolute; top: 52px; right: 12px; z-index: 3; width: 38px; height: 38px; padding: 0;
+    font-size: 17px; border-width: 2px; border-radius: 50%; opacity: .92;
+  }
+  #pop { top: 96px; }
+  #explore header h2 { margin-right: auto; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -431,10 +437,11 @@
     <button id="endHome" class="sub">처음 화면으로</button>
     <small>이야기는 창작 · 정보 출처: 동양미래대학교 홈페이지</small>
   </section>
+  <button id="sound" aria-label="소리 켜기와 끄기">🔊</button>
   <section id="explore" class="hidden">
     <header>
       <h2 id="exTitle"></h2>
-      <div><button id="exBack">뒤로</button> <button id="exClose">닫기</button></div>
+      <div><button id="exSound" aria-label="소리 켜기와 끄기">🔊</button> <button id="exBack">뒤로</button> <button id="exClose">닫기</button></div>
     </header>
     <div id="exBody"></div>
     <div id="exFoot" class="hidden"><button id="enroll"></button></div>
@@ -686,6 +693,98 @@ function fill(text) {
 }
 
 const $ = id => document.getElementById(id);
+
+// ── 소리: 음원 파일 없이 브라우저가 직접 만든다 ──
+let audio = null, master = null, music = null, beat = 0, nextBeat = 0, soundOn = true;
+try { soundOn = localStorage.getItem("donggrae-sound") !== "off"; } catch {}
+
+// [음 높이(Hz), 시작(초), 길이(초), 파형, 크기]
+const effects = {
+  click: [[660, 0, .06, "square", .06]],
+  type: [[520, 0, .03, "triangle", .035]],
+  like: [[523, 0, .1, "triangle", .2], [659, .08, .1, "triangle", .2], [784, .16, .18, "triangle", .2]],
+  low: [[260, 0, .12, "sine", .18], [196, .1, .2, "sine", .18]],
+  walk: [[180, 0, .06, "square", .07], [220, .17, .06, "square", .07], [180, .34, .06, "square", .07], [220, .51, .06, "square", .07]],
+  arrive: [[784, 0, .1, "triangle", .18], [1047, .1, .25, "triangle", .18]],
+  ending: [[523, 0, .15, "triangle", .22], [659, .14, .15, "triangle", .22], [784, .28, .15, "triangle", .22],
+           [1047, .42, .5, "triangle", .22], [659, .42, .5, "sine", .14], [784, .42, .5, "sine", .14]],
+};
+// 배경음악: 8박 × 4마디. 0은 쉼표
+const melody = [659, 0, 784, 659, 587, 0, 523, 0, 587, 659, 587, 523, 440, 0, 0, 0,
+                523, 0, 659, 784, 880, 0, 784, 0, 659, 587, 523, 587, 523, 0, 0, 0];
+const bass = [131, 110, 87, 98, 131, 110, 98, 131];
+
+function tone(freq, at, length, wave, volume) {
+  const osc = audio.createOscillator(), gain = audio.createGain();
+  osc.type = wave;
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0, at);
+  gain.gain.linearRampToValueAtTime(volume, at + .015);
+  gain.gain.exponentialRampToValueAtTime(.001, at + length);
+  osc.connect(gain).connect(master);
+  osc.start(at);
+  osc.stop(at + length + .02);
+}
+
+function sound(name) {
+  if (!audio || !soundOn) return;
+  for (const [freq, start, length, wave, volume] of effects[name]) tone(freq, audio.currentTime + start, length, wave, volume);
+}
+
+// 조금 앞의 음표를 미리 예약한다
+function playMusic() {
+  while (nextBeat < audio.currentTime + .6) {
+    const note = melody[beat % melody.length];
+    if (note) tone(note, nextBeat, .34, "sine", .07);
+    if (beat % 4 === 0) tone(bass[(beat / 4) % bass.length], nextBeat, .9, "triangle", .08);
+    beat++;
+    nextBeat += .3;
+  }
+}
+
+function startMusic() {
+  if (music || !soundOn) return;
+  nextBeat = audio.currentTime + .1;
+  playMusic();
+  music = setInterval(playMusic, 200);
+}
+
+function stopMusic() {
+  clearInterval(music);
+  music = null;
+}
+
+// 브라우저는 화면을 처음 누른 뒤에야 소리를 낼 수 있다
+function unlock() {
+  const Context = typeof AudioContext !== "undefined" ? AudioContext : typeof webkitAudioContext !== "undefined" ? webkitAudioContext : null;
+  if (!Context || !soundOn) return;
+  if (!audio) {
+    audio = new Context();
+    master = audio.createGain();
+    master.gain.value = .8;
+    master.connect(audio.destination);
+  }
+  if (audio.state === "suspended") audio.resume();
+  startMusic();
+}
+
+function showSound() {
+  for (const id of ["sound", "exSound"]) {
+    $(id).textContent = soundOn ? "🔊" : "🔇";
+    $(id).title = soundOn ? "소리 끄기" : "소리 켜기";
+  }
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  try { localStorage.setItem("donggrae-sound", soundOn ? "on" : "off"); } catch {}
+  showSound();
+  if (soundOn) unlock();
+  else {
+    stopMusic();
+    if (audio) audio.suspend();
+  }
+}
 // 화마다 쌓이는 호감도 최댓값
 const MAX = { 1: 85, trip: 145, 2: 205 };
 const OUTINGS = 3;
@@ -707,6 +806,7 @@ function type(text) {
   $("next").style.visibility = "hidden";
   typing = setInterval(() => {
     $("text").textContent = text.slice(0, ++n);
+    if (n % 3 === 1) sound("type");
     if (n >= text.length) done();
   }, 28);
 }
@@ -800,6 +900,7 @@ function showChoices(options) {
 
 function addLike(v) {
   like += v;
+  sound(v ? "like" : "low");
   gauge();
   $("pop").textContent = v ? "입꼬리 +" + v : "...?";
   $("pop").classList.remove("show");
@@ -890,6 +991,7 @@ function finish(ep) {
 
   $("ending").classList.toggle("last", ep === 2);
   $("ending").classList.remove("hidden");
+  sound("ending");
   $("endBadge").textContent = ep === 1 ? "🎓 입학식 클리어!" : "🌸 " + major + "의 한 학기";
   $("endChara").src = IMG + (costume ? costume.img : "char9-1") + ".png";
   $("endTitle").textContent = title;
@@ -972,6 +1074,7 @@ function showOuting() {
   bar.append(fill);
   count.append(node("b", "🌇 방과 후 약속"), bar, node("span", trip.length + " / " + OUTINGS));
   page("어디 갈까?", null, count, campusMap(b => {
+    sound("arrive");
     trip.push(b.name);
     closeExplore();
     busy = false;
@@ -1435,6 +1538,7 @@ function campusMap(pick, done = []) {
       if (done.includes(b.name)) return;
       clearTimeout(walking);
       standing = b.name;
+      sound("walk");
       place(me, center(spot.shape));
       me.className = "me walk";
       walking = setTimeout(() => pick(b), 750);
@@ -1602,6 +1706,19 @@ $("book").onclick = openBook;
 $("endTour").onclick = showSelect;
 $("exBack").onclick = () => back && back();
 $("exClose").onclick = closeScreen;
+$("sound").onclick = toggleSound;
+$("exSound").onclick = toggleSound;
+document.addEventListener("click", e => {
+  unlock();
+  if (e.target.closest("button")) sound("click");
+}, true);
+document.addEventListener("keydown", unlock);
+// 다른 앱으로 넘어가면 소리를 멈춘다
+document.addEventListener("visibilitychange", () => {
+  if (!audio) return;
+  if (document.hidden) audio.suspend();
+  else if (soundOn) audio.resume();
+});
 
 $("again").onclick = () => start(episode);
 $("home").onclick = askHome;
@@ -1626,6 +1743,7 @@ document.addEventListener("keydown", e => {
 });
 face("smile");
 showFound();
+showSound();
 </script>
 </body>
 </html>
